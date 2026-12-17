@@ -110,7 +110,7 @@ export function HeroSection({
           {/* Layer 2 (z-10): Enormous Condensed PORTFOLIO Typography Spanning Screen Width */}
           <h1
             ref={titleLayerRef}
-            className="relative z-10 w-full select-none text-center font-display text-[clamp(3.5rem,18.2vw,17.5rem)] font-bold uppercase leading-[0.82] tracking-[-0.025em] bg-gradient-to-b from-zinc-950 via-violet-700 to-[#7C3AED] bg-clip-text text-transparent dark:from-white dark:via-violet-200 dark:to-[#7C3AED] will-change-transform"
+            className="relative z-10 w-full select-none text-center font-display text-[clamp(4.2rem,26vw,17.5rem)] font-bold uppercase leading-[0.82] tracking-[-0.025em] bg-gradient-to-b from-zinc-950 via-violet-700 to-[#7C3AED] bg-clip-text text-transparent dark:from-white dark:via-violet-200 dark:to-[#7C3AED] will-change-transform"
           >
             PORTFOLIO
           </h1>
@@ -118,9 +118,9 @@ export function HeroSection({
           {/* Layer 3 (z-20): Large Transparent Cutout Portrait Centered In Front of PORTFOLIO */}
           <div
             ref={portraitLayerRef}
-            className="pointer-events-none absolute inset-x-0 bottom-20 z-40 mx-auto flex justify-center will-change-transform"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-40 mx-auto flex justify-center will-change-transform"
           >
-            <div className="relative w-[350px] sm:w-[440px] md:w-[520px] lg:w-[600px] xl:w-[640px] aspect-[1309/1201]">
+            <div className="relative w-[420px] shrink-0 sm:w-[440px] md:w-[520px] lg:w-[600px] xl:w-[640px] aspect-[1309/1201]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-[12%] bottom-[4%] h-[58%] rounded-full blur-3xl"
@@ -134,14 +134,7 @@ export function HeroSection({
                 src={PORTRAIT_CUTOUT_IMAGE}
                 alt={profile.fullName}
                 referrerPolicy="no-referrer"
-                className="relative h-full w-full object-contain object-bottom [filter:brightness(1.18)_drop-shadow(0_0_28px_rgba(196,181,253,0.75))]"
-              />
-              <img
-                src={PORTRAIT_CUTOUT_IMAGE}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
-                style={{ clipPath: 'inset(74% 0 0)', filter: 'brightness(5)' }}
+                className="relative h-full w-full object-contain object-bottom [filter:drop-shadow(0_8px_18px_rgba(167,139,250,0.22))]"
               />
             </div>
           </div>
