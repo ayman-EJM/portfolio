@@ -119,12 +119,6 @@ export function HeroSection({
           <div
             ref={portraitLayerRef}
             className="pointer-events-none absolute inset-x-0 bottom-0 z-20 mx-auto flex justify-center will-change-transform"
-            style={{
-              maskImage:
-                'linear-gradient(to top, transparent 0%, rgba(0,0,0,0.78) 10%, #000 24%)',
-              WebkitMaskImage:
-                'linear-gradient(to top, transparent 0%, rgba(0,0,0,0.78) 10%, #000 24%)',
-            }}
           >
             <div className="relative w-[310px] sm:w-[440px] md:w-[520px] lg:w-[600px] xl:w-[640px] aspect-[1309/1201]">
               <img
@@ -308,3 +302,4 @@ export function HeroSection({
     </section>
   );
 }
+
