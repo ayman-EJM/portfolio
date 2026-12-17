@@ -23,13 +23,16 @@ export function SiteVideoBackground({ isDark }: SiteVideoBackgroundProps) {
 
   useEffect(() => {
     const videoEl = videoRef.current;
-    if (videoEl) {
-      videoEl.muted = true;
-      videoEl.play().catch(() => {
-        // Autoplay fallback
-      });
-    }
+    if (!videoEl) return;
 
+    videoEl.muted = true;
+    videoEl.loop = false;
+    videoEl.play().catch(() => {
+      // Autoplay fallback
+    });
+  }, []);
+
+  useEffect(() => {
     const updateScroll = () => {
       const y = window.scrollY;
       const maxScroll = Math.max(
@@ -106,7 +109,6 @@ export function SiteVideoBackground({ isDark }: SiteVideoBackgroundProps) {
         <video
           ref={videoRef}
           autoPlay
-          loop
           muted
           playsInline
           preload="auto"
