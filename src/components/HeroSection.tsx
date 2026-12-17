@@ -118,7 +118,7 @@ export function HeroSection({
           {/* Layer 3 (z-20): Large Transparent Cutout Portrait Centered In Front of PORTFOLIO */}
           <div
             ref={portraitLayerRef}
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] mx-auto flex justify-center will-change-transform"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-40 mx-auto flex justify-center will-change-transform"
           >
             <div className="relative w-[350px] sm:w-[440px] md:w-[520px] lg:w-[600px] xl:w-[640px] aspect-[1309/1201]">
               <div
