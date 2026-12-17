@@ -120,12 +120,21 @@ export function HeroSection({
             ref={portraitLayerRef}
             className="pointer-events-none absolute inset-x-0 bottom-0 z-20 mx-auto flex justify-center will-change-transform"
           >
-            <div className="relative w-[310px] sm:w-[440px] md:w-[520px] lg:w-[600px] xl:w-[640px] aspect-[1309/1201]">
+            <div className="relative w-[350px] sm:w-[440px] md:w-[520px] lg:w-[600px] xl:w-[640px] aspect-[1309/1201]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-[12%] bottom-[4%] h-[58%] rounded-full blur-3xl"
+                style={{
+                  background: isDark
+                    ? 'radial-gradient(ellipse, rgba(139, 92, 246, 0.28) 0%, rgba(109, 40, 217, 0.12) 52%, transparent 78%)'
+                    : 'radial-gradient(ellipse, rgba(124, 58, 237, 0.17) 0%, transparent 76%)',
+                }}
+              />
               <img
                 src={PORTRAIT_CUTOUT_IMAGE}
                 alt={profile.fullName}
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-contain object-bottom"
+                className="relative h-full w-full object-contain object-bottom [filter:drop-shadow(0_8px_18px_rgba(167,139,250,0.22))]"
               />
             </div>
           </div>
