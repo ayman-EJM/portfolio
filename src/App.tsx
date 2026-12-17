@@ -66,7 +66,7 @@ export default function App() {
   const toggleLanguage = () => setLang((prev) => (prev === 'fr' ? 'en' : 'fr'));
 
   return (
-    <div className="relative min-h-screen text-zinc-900 transition-colors duration-200 dark:text-zinc-100">
+    <div className="relative min-h-screen overflow-x-clip text-zinc-900 transition-colors duration-200 dark:text-zinc-100">
       <SiteVideoBackground isDark={isDark} />
 
       <div className="relative z-10">

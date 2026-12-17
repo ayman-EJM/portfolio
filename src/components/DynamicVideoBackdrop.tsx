@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 
 export const BACKGROUND_VIDEO_URL =
   '/assets/aistudio/14519720_3840_2160_25fps_810e6970.mp4';
+export const PORTRAIT_CUTOUT_IMAGE =
+  '/assets/aistudio/Young_Man_with_Glasses_Cutout_93647241.png';
 
 interface SiteVideoBackgroundProps {
   isDark: boolean;
@@ -9,8 +11,8 @@ interface SiteVideoBackgroundProps {
 
 /**
  * Full-site 4K video background with smooth scroll-reactive movement:
- * As the user scrolls down and back up, the coding video translates vertically,
- * scales dynamically, and shifts ambient violet/indigo studio lighting across all sections.
+ * Minimal #050505 black at the hero top, smoothly revealing and translating
+ * the 4K coding video across sections as the user scrolls down and back up.
  */
 export function SiteVideoBackground({ isDark }: SiteVideoBackgroundProps) {
   const videoWrapperRef = useRef<HTMLDivElement | null>(null);
@@ -64,10 +66,9 @@ export function SiteVideoBackground({ isDark }: SiteVideoBackgroundProps) {
       if (videoWrapperRef.current) {
         const px = (pointerRef.current.x - 0.5) * -18;
         const py = (pointerRef.current.y - 0.5) * -14;
-        // Noticeable vertical scroll drift + dynamic zoom when scrolling down/up
         const scrollDriftY = -(s * 65) - Math.min(rawY * 0.04, 50);
         const scale = 1.08 + s * 0.14;
-        const opacity = isDark ? 0.14 + s * 0.58 : 0.1 + s * 0.28;
+        const opacity = isDark ? 0.06 + s * 0.64 : 0.08 + s * 0.28;
         videoWrapperRef.current.style.transform = `translate3d(${px.toFixed(1)}px, ${(py + scrollDriftY).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
         videoWrapperRef.current.style.opacity = opacity.toFixed(3);
       }
@@ -92,7 +93,7 @@ export function SiteVideoBackground({ isDark }: SiteVideoBackgroundProps) {
   return (
     <div
       className={`pointer-events-none fixed inset-0 z-0 overflow-hidden transition-colors duration-300 ${
-        isDark ? 'bg-[#05030A]' : 'bg-[#FAFAFA]'
+        isDark ? 'bg-[#050505]' : 'bg-[#FAFAFA]'
       }`}
       aria-hidden="true"
     >
@@ -100,7 +101,7 @@ export function SiteVideoBackground({ isDark }: SiteVideoBackgroundProps) {
       <div
         ref={videoWrapperRef}
         className="absolute inset-0 will-change-[transform,opacity]"
-        style={{ opacity: isDark ? 0.14 : 0.1 }}
+        style={{ opacity: isDark ? 0.06 : 0.08 }}
       >
         <video
           ref={videoRef}
@@ -115,14 +116,14 @@ export function SiteVideoBackground({ isDark }: SiteVideoBackgroundProps) {
         </video>
       </div>
 
-      {/* Scroll-Reactive Deep-Purple Studio Backlight Glow */}
+      {/* Scroll-Reactive Subtle Purple Backlight */}
       <div
         ref={auraRef}
         className="absolute inset-0 will-change-transform"
         style={{
           background: isDark
-            ? 'radial-gradient(ellipse 68% 58% at 50% 50%, rgba(124, 58, 237, 0.28), rgba(76, 29, 149, 0.16) 44%, rgba(5, 3, 10, 0.94) 84%)'
-            : 'radial-gradient(ellipse 65% 58% at 50% 54%, rgba(139, 92, 246, 0.14), rgba(250, 250, 250, 0.88) 76%)',
+            ? 'radial-gradient(ellipse 62% 54% at 50% 48%, rgba(124, 58, 237, 0.18), rgba(76, 29, 149, 0.09) 46%, rgba(5, 5, 5, 0.96) 84%)'
+            : 'radial-gradient(ellipse 65% 58% at 50% 54%, rgba(139, 92, 246, 0.12), rgba(250, 250, 250, 0.88) 76%)',
         }}
       />
 
@@ -130,7 +131,7 @@ export function SiteVideoBackground({ isDark }: SiteVideoBackgroundProps) {
       <div
         className={`absolute inset-0 ${
           isDark
-            ? 'bg-gradient-to-b from-[#05030A]/80 via-transparent to-[#05030A]/92'
+            ? 'bg-gradient-to-b from-[#050505]/75 via-transparent to-[#050505]/92'
             : 'bg-[#FAFAFA]/70'
         }`}
       />

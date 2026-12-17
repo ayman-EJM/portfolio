@@ -24,7 +24,7 @@ export function ContactFooterSection({
       id="contact"
       className="border-t border-zinc-200/70 bg-white/75 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/75"
     >
-      <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <span className="text-xs font-medium text-blue-700 dark:text-blue-400">

@@ -15,6 +15,7 @@ import {
   type Language,
   type ProfileConfig,
 } from '../data/portfolioData';
+import { PORTRAIT_CUTOUT_IMAGE } from './DynamicVideoBackdrop';
 import { TechStackIcon } from './TechIcons';
 
 interface HeroSectionProps {
@@ -35,6 +36,7 @@ export function HeroSection({
   onOpenContact,
 }: HeroSectionProps) {
   const titleLayerRef = useRef<HTMLHeadingElement | null>(null);
+  const portraitLayerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let rafId = 0;
@@ -51,6 +53,9 @@ export function HeroSection({
 
       if (titleLayerRef.current) {
         titleLayerRef.current.style.transform = `translate3d(0, ${(-clamped * 0.05).toFixed(1)}px, 0)`;
+      }
+      if (portraitLayerRef.current) {
+        portraitLayerRef.current.style.transform = `translate3d(0, ${(clamped * 0.03).toFixed(1)}px, 0)`;
       }
       rafId = requestAnimationFrame(tick);
     };
@@ -69,9 +74,9 @@ export function HeroSection({
   return (
     <section id="top" className="relative overflow-x-clip pb-14 lg:pb-20">
       {/* Poster-Style Editorial Hero */}
-      <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col justify-between px-5 pt-6 pb-8 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8">
+      <div className="relative flex min-h-[calc(100vh-4rem)] w-full flex-col justify-between pt-6 pb-8 sm:pt-8 sm:pb-10">
         {/* Top Poster Corner Header (Name / Role left · Year right) */}
-        <div className="relative z-30 flex items-center justify-between gap-4">
+        <div className="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
           <div className="text-xs sm:text-sm font-medium tracking-wide text-zinc-700 dark:text-zinc-300">
             <span className="font-semibold text-zinc-950 dark:text-white">
               {profile.fullName}
@@ -89,37 +94,52 @@ export function HeroSection({
           </span>
         </div>
 
-        {/* Centerpiece Stage: Subtle Purple Backlight + Centered PORTFOLIO Type + Intro Paragraph */}
-        <div className="relative my-4 flex flex-1 min-h-[240px] sm:min-h-[300px] lg:min-h-[340px] flex-col items-center justify-center gap-6 sm:gap-8 overflow-hidden py-4">
-          {/* Subtle Minimal Purple Rim Light Behind Typography */}
+        {/* Full-Width Centerpiece Stage: Subtle Purple Glow + Enormous PORTFOLIO Type + Large Transparent Cutout Portrait */}
+        <div className="relative my-2 flex w-full flex-1 min-h-[360px] sm:min-h-[470px] lg:min-h-[550px] xl:min-h-[600px] items-center justify-center overflow-hidden px-3 sm:px-6 lg:px-10">
+          {/* Layer 1 (z-0): Subtle Purple Radial Glow Strictly Behind Portrait */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[240px] w-[260px] sm:h-[320px] sm:w-[460px] lg:h-[360px] lg:w-[560px] rounded-full blur-[80px]"
+            className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-[44%] h-[280px] w-[280px] sm:h-[400px] sm:w-[460px] lg:h-[480px] lg:w-[580px] rounded-full blur-[90px]"
             style={{
               background: isDark
-                ? 'radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.28) 0%, rgba(88, 28, 135, 0.14) 48%, transparent 78%)'
-                : 'radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.14) 0%, transparent 74%)',
+                ? 'radial-gradient(circle at 50% 52%, rgba(139, 92, 246, 0.34) 0%, rgba(109, 40, 217, 0.16) 46%, transparent 76%)'
+                : 'radial-gradient(circle at 50% 52%, rgba(124, 58, 237, 0.16) 0%, transparent 74%)',
             }}
           />
 
-          {/* Giant Condensed PORTFOLIO Display Headline */}
+          {/* Layer 2 (z-10): Enormous Condensed PORTFOLIO Typography Spanning Screen Width */}
           <h1
             ref={titleLayerRef}
-            className="relative z-10 w-full select-none text-center font-display text-[clamp(3.6rem,16vw,11.5rem)] font-bold uppercase leading-[0.84] tracking-[-0.02em] bg-gradient-to-b from-zinc-950 via-violet-800 to-violet-500/80 bg-clip-text text-transparent dark:from-white dark:via-violet-200 dark:to-purple-700/75 will-change-transform"
+            className="relative z-10 w-full select-none text-center font-display text-[clamp(3.5rem,18.2vw,17.5rem)] font-bold uppercase leading-[0.82] tracking-[-0.025em] bg-gradient-to-b from-zinc-950 via-violet-700 to-[#7C3AED] bg-clip-text text-transparent dark:from-white dark:via-violet-200 dark:to-[#7C3AED] will-change-transform"
           >
             PORTFOLIO
           </h1>
 
-          {/* Restored Profile Bio Paragraph */}
-          {profile.intro[lang] && (
-            <p className="relative z-10 max-w-2xl text-center text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-base">
-              {profile.intro[lang]}
-            </p>
-          )}
+          {/* Layer 3 (z-20): Large Transparent Cutout Portrait Centered In Front of PORTFOLIO */}
+          <div
+            ref={portraitLayerRef}
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 mx-auto flex justify-center will-change-transform"
+            style={{
+              maskImage:
+                'linear-gradient(to top, transparent 0%, rgba(0,0,0,0.78) 10%, #000 24%)',
+              WebkitMaskImage:
+                'linear-gradient(to top, transparent 0%, rgba(0,0,0,0.78) 10%, #000 24%)',
+            }}
+          >
+            <div className="relative w-[310px] sm:w-[440px] md:w-[520px] lg:w-[600px] xl:w-[640px] aspect-[1309/1201]">
+              <img
+                src={PORTRAIT_CUTOUT_IMAGE}
+                alt={profile.fullName}
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-contain object-bottom"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Bottom Poster Dock: Quick Actions, Social Links & Language/Theme Controls */}
-        <div className="relative z-30 flex flex-col gap-4 border-t border-zinc-300/60 pt-5 dark:border-white/15 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative z-30 mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 border-t border-zinc-300/60 pt-5 dark:border-white/15 lg:flex-row lg:items-center lg:justify-between">
           {/* Left Tag + Quick Social Icons */}
           <div className="flex flex-wrap items-center gap-4">
             <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
@@ -230,11 +250,23 @@ export function HeroSection({
               )}
             </button>
           </div>
+          </div>
         </div>
       </div>
 
+      {/* Editorial CV Profile Intro Paragraph */}
+      {profile.intro[lang] && (
+        <div className="mx-auto mt-6 max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div className="rounded-2xl border border-zinc-200/70 bg-white/75 px-6 py-6 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/65 lg:px-8">
+            <p className="max-w-3xl text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-base">
+              {profile.intro[lang]}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Full-Width 4-Column Metrics Row */}
-      <div className="mx-auto mt-6 max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto mt-6 max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-8 rounded-2xl border border-zinc-200/70 bg-white/75 px-6 py-10 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/65 lg:grid-cols-4 lg:gap-10 lg:px-8">
           {metrics.map((metric) => (
             <div key={metric.label} className="flex flex-col">

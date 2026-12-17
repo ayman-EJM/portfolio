@@ -21,7 +21,7 @@ export function CapabilitiesAndAbout({ lang }: CapabilitiesAndAboutProps) {
         id="capabilities"
         className="border-t border-zinc-200/60 py-24 dark:border-zinc-800/70 lg:py-32"
       >
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2
               className="font-display text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl"
@@ -92,7 +92,7 @@ export function CapabilitiesAndAbout({ lang }: CapabilitiesAndAboutProps) {
         id="about"
         className="border-t border-zinc-200/60 py-24 dark:border-zinc-800/70 lg:py-32"
       >
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
               <h2

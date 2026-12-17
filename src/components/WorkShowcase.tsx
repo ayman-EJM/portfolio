@@ -30,7 +30,7 @@ export function WorkShowcase({ lang, onSelectProject }: WorkShowcaseProps) {
 
   return (
     <section id="work" className="py-24 lg:py-32">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <h2
