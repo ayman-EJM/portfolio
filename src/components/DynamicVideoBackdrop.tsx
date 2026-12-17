@@ -27,9 +27,37 @@ export function SiteVideoBackground({ isDark }: SiteVideoBackgroundProps) {
 
     videoEl.muted = true;
     videoEl.loop = false;
+    videoEl.style.transition = 'opacity 280ms ease-in-out';
+
+    const fadeAtEnd = () => {
+      if (Number.isFinite(videoEl.duration) && videoEl.duration - videoEl.currentTime < 0.45) {
+        videoEl.style.opacity = '0';
+      }
+    };
+
+    const restartSmoothly = () => {
+      videoEl.currentTime = 0;
+      videoEl.play().catch(() => {
+        // Keep the background on its last frame if playback is blocked.
+      });
+    };
+
+    const revealPlayback = () => {
+      videoEl.style.opacity = '1';
+    };
+
+    videoEl.addEventListener('timeupdate', fadeAtEnd);
+    videoEl.addEventListener('ended', restartSmoothly);
+    videoEl.addEventListener('playing', revealPlayback);
     videoEl.play().catch(() => {
       // Autoplay fallback
     });
+
+    return () => {
+      videoEl.removeEventListener('timeupdate', fadeAtEnd);
+      videoEl.removeEventListener('ended', restartSmoothly);
+      videoEl.removeEventListener('playing', revealPlayback);
+    };
   }, []);
 
   useEffect(() => {
