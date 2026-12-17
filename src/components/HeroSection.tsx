@@ -136,6 +136,13 @@ export function HeroSection({
                 referrerPolicy="no-referrer"
                 className="relative h-full w-full object-contain object-bottom [filter:brightness(1.18)_drop-shadow(0_0_28px_rgba(196,181,253,0.75))]"
               />
+              <img
+                src={PORTRAIT_CUTOUT_IMAGE}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
+                style={{ clipPath: 'inset(74% 0 0)', filter: 'brightness(5)' }}
+              />
             </div>
           </div>
         </div>
