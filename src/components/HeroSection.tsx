@@ -126,7 +126,7 @@ export function HeroSection({
                 className="pointer-events-none absolute inset-x-[12%] bottom-[4%] h-[58%] rounded-full blur-3xl"
                 style={{
                   background: isDark
-                    ? 'radial-gradient(ellipse, rgba(139, 92, 246, 0.28) 0%, rgba(109, 40, 217, 0.12) 52%, transparent 78%)'
+                    ? 'radial-gradient(ellipse, rgba(167, 139, 250, 0.62) 0%, rgba(124, 58, 237, 0.34) 52%, transparent 78%)'
                     : 'radial-gradient(ellipse, rgba(124, 58, 237, 0.17) 0%, transparent 76%)',
                 }}
               />
@@ -134,7 +134,7 @@ export function HeroSection({
                 src={PORTRAIT_CUTOUT_IMAGE}
                 alt={profile.fullName}
                 referrerPolicy="no-referrer"
-                className="relative h-full w-full object-contain object-bottom [filter:brightness(1.35)_drop-shadow(0_0_24px_rgba(167,139,250,0.45))]"
+                className="relative h-full w-full object-contain object-bottom [filter:brightness(1.18)_drop-shadow(0_0_28px_rgba(196,181,253,0.75))]"
               />
             </div>
           </div>
